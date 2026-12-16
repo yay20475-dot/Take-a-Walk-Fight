@@ -3670,9 +3670,6 @@ function alderBuzzsaw(callback){
 
     if(alderIndex===-1) return;
 
-    buzzsawSound.currentTime = 0;
-    buzzsawSound.play().catch(e => console.log("Lỗi phát âm thanh:", e));
-
     let alderImg =
     document.querySelectorAll(
         "#teamRow .card img"
@@ -3713,6 +3710,9 @@ function alderBuzzsaw(callback){
 
     setTimeout(()=>{
 
+        buzzsawSound.currentTime = 0;
+        buzzsawSound.play().catch(e => console.log("Lỗi phát âm thanh:", e));
+
         saw.animate([
             {
                 left:x1+"px",
@@ -3731,6 +3731,9 @@ function alderBuzzsaw(callback){
     },500);
 
     setTimeout(()=>{
+
+        buzzsawSound.pause();
+        buzzsawSound.currentTime = 0;
 
         saw.remove();
 
