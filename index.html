@@ -342,6 +342,8 @@ if(localStorage.getItem("alderUnlocked")==="true"){
     }
 }
 
+const buzzsawSound = new Audio("buzzsaw.mp3");
+
 let teamData = [
 
 {
@@ -3668,6 +3670,9 @@ function alderBuzzsaw(callback){
 
     if(alderIndex===-1) return;
 
+    buzzsawSound.currentTime = 0;
+    buzzsawSound.play().catch(e => console.log("Lỗi phát âm thanh:", e));
+
     let alderImg =
     document.querySelectorAll(
         "#teamRow .card img"
@@ -3701,29 +3706,29 @@ function alderBuzzsaw(callback){
     let y2 =
     b.top + b.height/2 - 25;
 
-saw.style.left = x1 + "px";
-saw.style.top = y1 + "px";
+    saw.style.left = x1 + "px";
+    saw.style.top = y1 + "px";
 
-document.body.appendChild(saw);
+    document.body.appendChild(saw);
 
-setTimeout(()=>{
+    setTimeout(()=>{
 
-    saw.animate([
-        {
-            left:x1+"px",
-            top:y1+"px"
-        },
-        {
-            left:x2+"px",
-            top:y2+"px"
-        }
-    ],{
-        duration:600,
-        easing:"linear",
-        fill:"forwards"
-    });
+        saw.animate([
+            {
+                left:x1+"px",
+                top:y1+"px"
+            },
+            {
+                left:x2+"px",
+                top:y2+"px"
+            }
+        ],{
+            duration:600,
+            easing:"linear",
+            fill:"forwards"
+        });
 
-},500);
+    },500);
 
     setTimeout(()=>{
 
